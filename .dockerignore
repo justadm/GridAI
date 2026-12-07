@@ -10,3 +10,13 @@ dist
 .idea
 .vscode
 .env
+data/
+.env*
+**/.env*
+.memlayer/
+.npm-cache/
+output/
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*

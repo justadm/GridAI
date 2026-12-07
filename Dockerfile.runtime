@@ -9,5 +9,5 @@ COPY dist ./dist
 COPY src ./src
 COPY apps ./apps
 COPY web ./web
-COPY data ./data
+RUN mkdir -p /app/data
 CMD ["npm", "run", "start"]
