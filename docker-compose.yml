@@ -33,11 +33,11 @@ services:
   bot:
     build: .
     container_name: gridai-bot
+    init: true
     env_file:
       - .env
     environment:
       - DISABLE_WEB=true
-    command: ["npm", "run", "start"]
     volumes:
       - ./data:/app/data
     restart: unless-stopped

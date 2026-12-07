@@ -1,13 +1,22 @@
-FROM node:22-alpine
+ARG ALPINE_VERSION=3.25
+FROM node:22-alpine${ALPINE_VERSION} AS dependencies
 WORKDIR /app
 ENV NODE_ENV=production
 ENV npm_config_nodedir=/usr/local
 RUN apk add --no-cache python3 make g++
 COPY package*.json ./
 RUN npm install --omit=dev
+
+FROM alpine:${ALPINE_VERSION}
+RUN apk add --no-cache ca-certificates libstdc++
+COPY --from=dependencies /usr/local/bin/node /usr/local/bin/node
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=dependencies /app/node_modules ./node_modules
+COPY --from=dependencies /app/package*.json ./
 COPY dist ./dist
 COPY src ./src
 COPY apps ./apps
 COPY web ./web
 RUN mkdir -p /app/data
-CMD ["npm", "run", "start"]
+CMD ["node", "src/index.js"]
